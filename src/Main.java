@@ -1,16 +1,14 @@
 public class Main {
     public static void main(String[] args) {
-        // ... criação do personagem, etc ...
-
-        // ERRO: Para iniciar uma fase (Masmorra), o desenvolvedor do arquivo Main
-        // precisa conhecer e chamar manualmente diversos serviços complexos.
         System.out.println("--- Iniciando Masmorra ---");
-        MotorDeAudio audio = new MotorDeAudio();
-        CarregadorDeCenario cenario = new CarregadorDeCenario();
-        GeradorDeMonstros monstros = new GeradorDeMonstros();
+        // Missão 4: Usando a Fachada para simplificar tudo
+        iniciarMasmorraFacade("Caverna do Dragão");
+    }
 
-        audio.tocarMusica("boss_theme.mp3");
-        cenario.carregar("Caverna do Dragão");
-        monstros.invocar(10);
+    // Padrão Facade: Um único método que organiza os serviços complexos
+    public static void iniciarMasmorraFacade(String nomeCenario) {
+        new MotorDeAudio().tocarMusica("boss_theme.mp3");
+        new CarregadorDeCenario().carregar(nomeCenario);
+        new GeradorDeMonstros().invocar(10);
     }
 }
