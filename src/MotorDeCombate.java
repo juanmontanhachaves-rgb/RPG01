@@ -1,28 +1,24 @@
-public class MotorDeCombate {
+import java.util.ArrayList;
+import java.util.List;
 
-    // ERRO 1: A matemática do dano viola o Princípio Aberto/Fechado.
-    public double calcularDanoBase(String classe, double poderDeAtaque) {
-        if (classe.equals("Rogue")) {
-            return poderDeAtaque * 1.5 + 20;
-        } else if (classe.equals("Shadow Priest")) {
-            return poderDeAtaque * 1.2 + 50;
-        } else if (classe.equals("Enhancement Shaman")) {
-            return poderDeAtaque * 1.8;
-        } else {
-            return poderDeAtaque;
-        }
+public class MotorDeCombate {
+    // Missão 6: Lista de observadores (Observer)
+    private List<MorteObserver> observadores = new ArrayList<>();
+
+    public void adicionarObservador(MorteObserver obs) {
+        observadores.add(obs);
     }
 
-    // ERRO 2: O Motor de Combate instancia classes de infraestrutura diretamente com 'new'.
+    // Missão 5: Padrão Strategy - O cálculo de dano não tem mais IFs
+    public double calcularDanoBase(EstrategiaDano estrategia, double poderDeAtaque) {
+        return estrategia.calcular(poderDeAtaque);
+    }
+
+    // Missão 6: Padrão Observer - Apenas avisa que a morte ocorreu
     public void processarMorte(Personagem personagem) {
-        System.out.println("O personagem morreu em combate!");
-
-        TelaGameOver tela = new TelaGameOver();
-        LogServidor log = new LogServidor();
-        SistemaConquistas conquistas = new SistemaConquistas();
-
-        tela.exibir();
-        log.registrar("Morte registrada.");
-        conquistas.verificarPenalidade();
+        System.out.println("O personagem " + personagem.getNome() + " morreu!");
+        for (MorteObserver obs : observadores) {
+            obs.aoMorrer();
+        }
     }
 }
