@@ -6,13 +6,24 @@ public class Personagem {
     private boolean companheiroGabi;
     private boolean companheiroGigi;
 
-    // O construtor agora é PRIVADO.
-    // Ninguém consegue dar "new Personagem(...)" fora desta classe.
+    // Missão 7: O estado inicial sempre será "Vivo"
+    private EstadoPersonagem estadoAtual = new EstadoVivo();
+
     private Personagem() {}
 
     public String getNome() { return nome; }
 
-    // Esta é a "ferramenta" (Builder) que monta o personagem por partes
+    // Método para mudar o estado (Ex: de Vivo para Morto ou Atordoado)
+    public void setEstado(EstadoPersonagem novoEstado) {
+        this.estadoAtual = novoEstado;
+    }
+
+    // Missão 7: O ataque agora é delegado para o objeto de estado
+    public void atacar() {
+        estadoAtual.atacar(this.nome);
+    }
+
+    // Missão 2: Sua ferramenta Builder continua aqui firme e forte
     public static class Builder {
         private Personagem p = new Personagem();
 
@@ -33,13 +44,8 @@ public class Personagem {
             return this;
         }
 
-        // No final, este método entrega o personagem pronto
         public Personagem build() {
             return p;
         }
-    }
-
-    public void atacar() {
-        System.out.println(nome + " ataca!");
     }
 }
