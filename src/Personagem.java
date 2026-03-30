@@ -2,32 +2,44 @@ public class Personagem {
     private String nome;
     private String classe;
     private int nivel;
-    private String statusAtual = "VIVO"; // Pode ser "VIVO", "ATORDOADO" ou "MORTO"
-
-    // Atributos secundários
     private boolean temMontariaVoadora;
     private boolean companheiroGabi;
     private boolean companheiroGigi;
 
-    // ERRO 1: Construtor Telescópico. O que significam todos esses trues e falses na chamada?
-    public Personagem(String nome, String classe, int nivel, boolean temMontariaVoadora,
-                      boolean companheiroGabi, boolean companheiroGigi) {
-        this.nome = nome;
-        this.classe = classe;
-        this.nivel = nivel;
-        this.temMontariaVoadora = temMontariaVoadora;
-        this.companheiroGabi = companheiroGabi;
-        this.companheiroGigi = companheiroGigi;
+    // O construtor agora é PRIVADO.
+    // Ninguém consegue dar "new Personagem(...)" fora desta classe.
+    private Personagem() {}
+
+    public String getNome() { return nome; }
+
+    // Esta é a "ferramenta" (Builder) que monta o personagem por partes
+    public static class Builder {
+        private Personagem p = new Personagem();
+
+        public Builder comNome(String nome) {
+            p.nome = nome;
+            return this;
+        }
+        public Builder comClasse(String classe) {
+            p.classe = classe;
+            return this;
+        }
+        public Builder comNivel(int nivel) {
+            p.nivel = nivel;
+            return this;
+        }
+        public Builder comMontaria() {
+            p.temMontariaVoadora = true;
+            return this;
+        }
+
+        // No final, este método entrega o personagem pronto
+        public Personagem build() {
+            return p;
+        }
     }
 
-    // ERRO 2: O comportamento de ataque está amarrado a condições rígidas de estado.
     public void atacar() {
-        if (statusAtual.equals("VIVO")) {
-            System.out.println(nome + " ataca o inimigo com força total!");
-        } else if (statusAtual.equals("ATORDOADO")) {
-            System.out.println(nome + " está tonto e não consegue atacar!");
-        } else if (statusAtual.equals("MORTO")) {
-            System.out.println("Personagens mortos não atacam.");
-        }
+        System.out.println(nome + " ataca!");
     }
 }
